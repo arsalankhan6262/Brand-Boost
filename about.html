@@ -1,1 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0b10" />
 
+  <!-- SEO Meta -->
+  <title>About Us — Brand Boost</title>
+  <meta name="description" content="Learn about Brand Boost, our founder Arsalan Khan, and how we help businesses grow through digital marketing and practical education." />
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS & VARIABLES (Same as Homepage)
+       ========================================================= */
+    :root {
+      --bg-base: #07090f;
+      --bg-surface: #0f121a;
+      --bg-card: #151924;
+      --primary: #4f46e5; /* Electric Blue */
+      --secondary: #9333ea; /* Electric Purple */
+      --gradient: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.1);
+
+      --font-head: 'Manrope', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+
+      --container: 1200px;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* =========================================================
+       2. RESET & BASE
+       ========================================================= */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; height: auto; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    ::selection { background: var(--primary); color: #fff; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+    /* =========================================================
+       3. UTILITIES
+       ========================================================= */
+    .container { width: min(100% - 40px, var(--container)); margin-inline: auto; }
+    .section { padding: 100px 0; position: relative; }
+    
+    .section-header { max-width: 750px; margin: 0 auto 60px; text-align: center; }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 15px;
+      padding: 6px 16px;
+      background: rgba(79, 70, 229, 0.1);
+      border-radius: 50px;
+      border: 1px solid rgba(79, 70, 229, 0.2);
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-sub { color: var(--text-muted); font-size: 1.05rem; }
+
+    /* Reveal Animation */
+    .reveal { opacity: 0; transform: translateY(40px); transition: 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* =========================================================
+       4. HEADER / NAVIGATION
+       ========================================================= */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: var(--transition);
+    }
+    .site-header.scrolled {
+      padding: 12px 0;
+      background: rgba(7, 9, 15, 0.9);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+
+    .logo { display: flex; align-items: center; gap: 10px; z-index: 1001; }
+    .logo-img { height: 42px; width: auto; object-fit: contain; }
+    .logo-text { font-family: var(--font-head); font-weight: 800; font-size: 1.4rem; letter-spacing: 1px; }
+    .logo-text span { color: var(--primary); }
+
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a.link {
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a.link::after {
+      content: "";
+      position: absolute;
+      bottom: -5px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gradient);
+      transition: var(--transition);
+    }
+    .nav-links a.link:hover::after, .nav-links a.link.active::after { width: 100%; }
+    .nav-links a.link:hover { color: var(--primary); }
+    .nav-cta { padding: 12px 24px; font-size: 0.85rem; background: var(--gradient); color: #fff; border-radius: 50px; font-family: var(--font-head); font-weight: 700; }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 6px; z-index: 1001; width: 30px; cursor: pointer;
+    }
+    .hamburger span { width: 100%; height: 2px; background: #fff; transition: var(--transition); }
+    .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* =========================================================
+       5. PAGE HERO (Smaller header for inner pages)
+       ========================================================= */
+    .page-hero {
+      padding: 180px 0 100px;
+      background: linear-gradient(180deg, rgba(15, 18, 26, 1) 0%, var(--bg-base) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: ""; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.15), transparent 70%);
+      z-index: 0;
+    }
+    .page-hero .container { position: relative; z-index: 1; }
+    .page-hero h1 { font-family: var(--font-head); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 20px; }
+    .page-hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+    /* =========================================================
+       6. COMPANY STORY
+       ========================================================= */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-img-wrap { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+    .about-img-wrap img { width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: var(--transition); }
+    .about-img-wrap:hover img { transform: scale(1.05); }
+    
+    .about-content p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px; }
+    .about-highlights { display: grid; gap: 20px; }
+    .highlight-item { display: flex; align-items: flex-start; gap: 15px; }
+    .highlight-item i { 
+      width: 40px; height: 40px; border-radius: 50%; 
+      background: rgba(79, 70, 229, 0.1); color: var(--primary);
+      display: grid; place-items: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .highlight-item h4 { font-family: var(--font-head); font-size: 1.1rem; margin-bottom: 4px; }
+    .highlight-item p { font-size: 0.9rem; margin-bottom: 0; }
+
+    /* =========================================================
+       7. FOUNDER SECTION
+       ========================================================= */
+    .founder-section { background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .founder-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; align-items: center; }
+    
+    .founder-img-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .founder-img-wrap img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    .founder-img-wrap:hover img { transform: scale(1.03); }
+    
+    .founder-badge {
+      position: absolute;
+      bottom: 20px; left: 20px; right: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      padding: 15px 20px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+    .founder-badge h3 { font-family: var(--font-head); font-size: 1.2rem; margin-bottom: 2px; }
+    .founder-badge p { font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+    .founder-content .section-title { margin-bottom: 20px; }
+    .founder-content p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 20px; }
+    
+    .founder-quote {
+      border-left: 3px solid var(--primary);
+      padding-left: 20px;
+      margin: 30px 0;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #e2e8f0;
+    }
+
+    /* =========================================================
+       8. WHY CHOOSE US
+       ========================================================= */
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .why-card {
+      background: var(--bg-card); padding: 30px; border-radius: var(--radius);
+      border: 1px solid var(--border); transition: var(--transition);
+    }
+    .why-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+    .why-card i { font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+    .why-card h3 { font-family: var(--font-head); font-size: 1.1rem; margin-bottom: 10px; }
+    .why-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* =========================================================
+       9. FINAL CTA
+       ========================================================= */
+    .cta {
+      padding: 80px 0;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(147, 51, 234, 0.1));
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .cta h2 { font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 20px; }
+    .cta p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 40px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 50px; font-family: var(--font-head); font-weight: 700; background: var(--gradient); color: #fff; transition: var(--transition); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4); }
+
+    /* =========================================================
+       10. FOOTER
+       ========================================================= */
+    .site-footer { background: #05070a; padding: 80px 0 30px; border-top: 1px solid var(--border); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+    .footer-brand p { color: var(--text-muted); font-size: 0.95rem; margin: 20px 0; max-width: 300px; }
+    .socials { display: flex; gap: 12px; }
+    .socials a {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--bg-card);
+      display: grid; place-items: center; color: #fff; transition: var(--transition);
+    }
+    .socials a:hover { background: var(--gradient); transform: translateY(-3px); }
+    
+    .footer-col h4 { font-family: var(--font-head); font-size: 1.1rem; margin-bottom: 20px; color: #fff; }
+    .footer-col ul { display: grid; gap: 12px; }
+    .footer-col a, .footer-col li { color: var(--text-muted); font-size: 0.9rem; transition: var(--transition); }
+    .footer-col a:hover { color: var(--primary); padding-left: 5px; }
+    .footer-contact li { display: flex; gap: 10px; align-items: flex-start; }
+    .footer-contact i { color: var(--primary); margin-top: 5px; }
+    
+    .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
+
+    /* =========================================================
+       11. RESPONSIVE DESIGN
+       ========================================================= */
+    @media (max-width: 1024px) {
+      .about-grid, .founder-grid { grid-template-columns: 1fr; gap: 40px; }
+      .founder-img-wrap { max-width: 500px; margin: 0 auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        position: fixed; inset: 0; background: var(--bg-base);
+        flex-direction: column; justify-content: center; gap: 25px;
+        transform: translateX(100%); transition: var(--transition); z-index: 1000;
+      }
+      .nav-links.active { transform: translateX(0); }
+      .nav-links a.link { font-size: 1.2rem; }
+      .section { padding: 70px 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Brand Boost Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="logo-text" style="display:none;">BRAND<span>BOOST</span></span>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="link">Home</a>
+        <a href="about.html" class="link active">About</a>
+        <a href="services.html" class="link">Services</a>
+        <a href="academy.html" class="link">Digital Marketing Classes</a>
+        <a href="process.html" class="link">Our Process</a>
+        <a href="contact.html" class="link">Contact</a>
+        <a href="contact.html" class="nav-cta">Get Started</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <span class="eyebrow">About Us</span>
+        <h1>We Turn Ideas Into <span class="gradient-text">Digital Growth</span></h1>
+        <p>Discover the story behind Brand Boost, our mission, and the visionary leading our team.</p>
+      </div>
+    </section>
+
+    <!-- COMPANY STORY -->
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img-wrap reveal">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Brand Boost Team Working" loading="lazy" />
+          </div>
+          <div class="about-content reveal">
+            <h2 class="section-title">Our Story</h2>
+            <p>At Brand Boost, we believe every business deserves a powerful digital identity. Our team combines creativity, technology, and marketing expertise to help brands reach the right audience and achieve measurable growth.</p>
+            <p>What started as a small agency with a big vision has grown into a comprehensive digital growth company. Today, we don't just help businesses scale—we also empower the next generation of marketers through our practical Digital Marketing Academy.</p>
+            
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <i class="fa-solid fa-lightbulb"></i>
+                <div><h4>Creative Marketing Solutions</h4><p>Innovative ideas that set your brand apart.</p></div>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <div><h4>Result-Oriented Strategies</h4><p>Campaigns focused on measurable ROI.</p></div>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-book-open"></i>
+                <div><h4>Practical Digital Education</h4><p>Empowering the next generation of marketers.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER SECTION -->
+    <section class="section founder-section">
+      <div class="container">
+        <div class="founder-grid">
+          
+          <!-- Founder Image -->
+          <div class="founder-img-wrap reveal">
+            <!-- Using the exact file name you provided -->
+            <img src="arsalan-khan.jpg" alt="Arsalan Khan - Founder of Brand Boost" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80'; this.alt='Placeholder for Arsalan Khan';" />
+            <div class="founder-badge">
+              <h3>Arsalan Khan</h3>
+              <p>Founder & CEO</p>
+            </div>
+          </div>
+
+          <!-- Founder Message -->
+          <div class="founder-content reveal">
+            <span class="eyebrow" style="color: var(--secondary); background: rgba(147, 51, 234, 0.1); border-color: rgba(147, 51, 234, 0.2);">Meet The Founder</span>
+            <h2 class="section-title">A Vision To <span class="gradient-text">Empower Growth</span></h2>
+            
+            <div class="founder-quote">
+              "True digital growth isn't just about running ads or building websites. It's about creating a lasting impact, understanding your audience deeply, and constantly adapting to the future."
+            </div>
+
+            <p>Arsalan Khan founded Brand Boost with a singular mission: to bridge the gap between ambitious businesses and the digital tools they need to succeed. With years of hands-on experience in performance marketing, web development, and brand strategy, Arsalan has helped numerous brands scale their online presence.</p>
+            
+            <p>Recognizing a massive skills gap in the industry, he expanded Brand Boost to include a Digital Marketing Academy. His vision is to provide students with real-world, practical knowledge—moving beyond textbooks to teach the exact strategies used to grow successful businesses today.</p>
+
+            <a href="contact.html" class="btn-primary" style="margin-top: 10px;">Connect With Us <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Why Choose Us</span>
+          <h2 class="section-title">Why Brands Trust <span class="gradient-text">Brand Boost</span></h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card reveal">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>Creative & Innovative Approach</h3>
+            <p>We think outside the box to deliver fresh, engaging campaigns that capture attention.</p>
+          </div>
+          <div class="why-card reveal">
+            <i class="fa-solid fa-briefcase"></i>
+            <h3>Practical Marketing Experience</h3>
+            <p>Our strategies are built on real-world experience and proven industry best practices.</p>
+          </div>
+          <div class="why-card reveal">
+            <i class="fa-solid fa-sliders"></i>
+            <h3>Customized Growth Strategies</h3>
+            <p>No two businesses are alike. We tailor every plan to your specific goals and audience.</p>
+          </div>
+          <div class="why-card reveal">
+            <i class="fa-solid fa-laptop-code"></i>
+            <h3>Learning With Real-World Projects</h3>
+            <p>Our students don't just study theory; they work on live campaigns and real business challenges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta">
+      <div class="container reveal">
+        <h2>Ready to Boost Your <span class="gradient-text">Digital Presence?</span></h2>
+        <p>Whether you want to grow your business or build a career in digital marketing, Brand Boost is here to help you take the next step.</p>
+        <a href="contact.html" class="btn-primary">Get In Touch <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="logo.png" alt="Brand Boost Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="logo-text" style="display:none;">BRAND<span>BOOST</span></span>
+          </a>
+          <p>A digital growth company helping businesses build their online presence, generate leads, and scale through expert marketing and practical education.</p>
+          <div class="socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="process.html">Our Process</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="services.html">Website Development</a></li>
+            <li><a href="services.html">SEO</a></li>
+            <li><a href="services.html">Social Media</a></li>
+            <li><a href="services.html">Google & Meta Ads</a></li>
+            <li><a href="services.html">Content Creation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="footer-contact">
+            <!-- Editable placeholders -->
+            <li><i class="fa-solid fa-envelope"></i> <a href="mailto:hello@brandboost.com">hello@brandboost.com</a></li>
+            <li><i class="fa-solid fa-phone"></i> <a href="tel:+919876543210">+91 98765 43210</a></li>
+            <li><i class="fa-solid fa-location-dot"></i> <span>123 Business Avenue, Digital City</span></li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Brand Boost. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      // 1. Sticky Header
+      const header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      // 2. Mobile Menu Toggle
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('active');
+      });
+
+      // Close mobile menu on link click
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          navLinks.classList.remove('active');
+        });
+      });
+
+      // 3. Scroll Reveal Animations
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+    });
+  </script>
+</body>
+</html>
