@@ -261,6 +261,30 @@
       z-index: 3;
       transition: opacity 0.3s var(--ease);
     }
+    /* Logo image */
+.logo-img {
+  display: block;
+  height: 46px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+/* Footer logo — slightly smaller */
+.site-footer .logo-img {
+  height: 40px;
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .logo-img {
+    height: 36px;
+    max-width: 170px;
+  }
+  .site-footer .logo-img {
+    height: 34px;
+  }
+}
     .logo:hover { opacity: 0.85; }
     .logo-mark {
       width: 36px;
